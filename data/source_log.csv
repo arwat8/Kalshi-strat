@@ -1,0 +1,2 @@
+time,step,source,ok,note
+2026-11-30T15:00:00.000737-05:00,snapshot,kalshi,1,3 meetings; skew 0.1 min; calendar ok=True
