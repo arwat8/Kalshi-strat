@@ -8,3 +8,6 @@ date,event,meeting,zq_month,eligible,reason,next_meeting_only,direction,N,g,zq_s
 2026-12-02,KXFED-26DEC,2026-12-09,2026-12,True,,True,L,739,0.1193,95.92749786376953,False,-0.1732,-1.3607,-0.1732,-1.3607,-1.4859,-2.6747,-1.7264,-2.9002,yahoo,0.06,"ZQ price from yahoo, not CME settlement",False
 2026-12-02,KXFED-27JAN,2027-01-27,2027-02,False,"active leg fails bid > 0, ask < 1, ask > bid",False,,,,,,,,,,,,,,yahoo,0.06,,
 2026-12-02,KXFED-27MAR,2027-03-17,2027-04,False,C4: ladder does not cover both tails,False,,,,,,,,,,,,,,yahoo,0.06,,
+2026-12-03,KXFED-26DEC,2026-12-09,2026-12,True,,True,L,739,0.119,95.92250061035156,False,0.984,-0.1716,0.8312,-0.3343,-2.6431,-3.7975,-2.6431,-3.7975,yahoo,0.12,"ZQ price from yahoo, not CME settlement",False
+2026-12-03,KXFED-27JAN,2027-01-27,2027-02,False,"active leg fails bid > 0, ask < 1, ask > bid",False,,,,,,,,,,,,,,yahoo,0.12,,
+2026-12-03,KXFED-27MAR,2027-03-17,2027-04,False,C4: ladder does not cover both tails,False,,,,,,,,,,,,,,yahoo,0.12,,
