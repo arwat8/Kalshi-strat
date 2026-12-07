@@ -1,0 +1,24 @@
+{
+ "sonia": 1286,
+ "bank_rate": 1287,
+ "effr": 0,
+ "gbpusd": 0,
+ "sources": {
+  "sonia": "boe_iadb",
+  "bank_rate": "boe_iadb"
+ },
+ "errors": [
+  "fred EFFR: TimeoutError('The read operation timed out')",
+  "fred DEXUSUK: TimeoutError('The read operation timed out')"
+ ],
+ "sonia_range": [
+  "2021-11-01",
+  "2026-12-03"
+ ],
+ "bank_rate_range": [
+  "2021-11-01",
+  "2026-12-04"
+ ],
+ "effr_range": null,
+ "gbpusd_range": null
+}
