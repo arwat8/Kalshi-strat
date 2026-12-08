@@ -1,0 +1,322 @@
+[
+ {
+  "ticker": "KXCBDECISIONENGLAND-25DEC18-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-25DEC18",
+  "open_time": "2025-11-08T15:00:00Z",
+  "close_time": "2025-12-18T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-25DEC18-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-25DEC18",
+  "open_time": "2025-11-08T15:00:00Z",
+  "close_time": "2025-12-18T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bp"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-25DEC18-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-25DEC18",
+  "open_time": "2025-11-08T15:00:00Z",
+  "close_time": "2025-12-18T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25 basis points"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-25DEC18-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-25DEC18",
+  "open_time": "2025-11-08T15:00:00Z",
+  "close_time": "2025-12-18T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bp"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-25DEC18-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-25DEC18",
+  "open_time": "2025-11-08T15:00:00Z",
+  "close_time": "2025-12-18T11:59:00Z",
+  "result": "yes",
+  "yes_sub_title": "Cut 1-25 basis points"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26FEB05-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26FEB05",
+  "open_time": "2025-12-18T15:30:00Z",
+  "close_time": "2026-02-05T11:59:00Z",
+  "result": "yes",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26FEB05-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26FEB05",
+  "open_time": "2025-12-18T15:30:00Z",
+  "close_time": "2026-02-05T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bp"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26FEB05-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26FEB05",
+  "open_time": "2025-12-18T15:30:00Z",
+  "close_time": "2026-02-05T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25 basis points"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26FEB05-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26FEB05",
+  "open_time": "2025-12-18T15:30:00Z",
+  "close_time": "2026-02-05T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bp"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26FEB05-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26FEB05",
+  "open_time": "2025-12-18T15:30:00Z",
+  "close_time": "2026-02-05T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25 basis points"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26MAR19-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26MAR19",
+  "open_time": "2026-02-06T15:00:00Z",
+  "close_time": "2026-03-19T11:59:00Z",
+  "result": "yes",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26MAR19-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26MAR19",
+  "open_time": "2026-02-06T15:00:00Z",
+  "close_time": "2026-03-19T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bp"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26MAR19-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26MAR19",
+  "open_time": "2026-02-06T15:00:00Z",
+  "close_time": "2026-03-19T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25 basis points"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26MAR19-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26MAR19",
+  "open_time": "2026-02-06T15:00:00Z",
+  "close_time": "2026-03-19T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bp"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26MAR19-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26MAR19",
+  "open_time": "2026-02-06T15:00:00Z",
+  "close_time": "2026-03-19T11:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25 basis points"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26APR30-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26APR30",
+  "open_time": "2026-03-21T14:00:00Z",
+  "close_time": "2026-04-30T10:59:00Z",
+  "result": "yes",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26APR30-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26APR30",
+  "open_time": "2026-03-21T14:00:00Z",
+  "close_time": "2026-04-30T10:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26APR30-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26APR30",
+  "open_time": "2026-03-21T14:00:00Z",
+  "close_time": "2026-04-30T10:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26APR30-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26APR30",
+  "open_time": "2026-03-21T14:00:00Z",
+  "close_time": "2026-04-30T10:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26APR30-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26APR30",
+  "open_time": "2026-03-21T14:00:00Z",
+  "close_time": "2026-04-30T10:59:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUN18-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUN18",
+  "open_time": "2026-04-30T14:00:00Z",
+  "close_time": "2026-06-18T10:54:00Z",
+  "result": "yes",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUN18-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUN18",
+  "open_time": "2026-04-30T14:00:00Z",
+  "close_time": "2026-06-18T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUN18-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUN18",
+  "open_time": "2026-04-30T14:00:00Z",
+  "close_time": "2026-06-18T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUN18-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUN18",
+  "open_time": "2026-04-30T14:00:00Z",
+  "close_time": "2026-06-18T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUN18-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUN18",
+  "open_time": "2026-04-30T14:00:00Z",
+  "close_time": "2026-06-18T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUL30-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUL30",
+  "open_time": "2026-06-18T18:00:00Z",
+  "close_time": "2026-07-30T10:54:00Z",
+  "result": "yes",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUL30-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUL30",
+  "open_time": "2026-06-18T18:00:00Z",
+  "close_time": "2026-07-30T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUL30-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUL30",
+  "open_time": "2026-06-18T18:00:00Z",
+  "close_time": "2026-07-30T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUL30-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUL30",
+  "open_time": "2026-06-18T18:00:00Z",
+  "close_time": "2026-07-30T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26JUL30-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26JUL30",
+  "open_time": "2026-06-18T18:00:00Z",
+  "close_time": "2026-07-30T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26SEP17-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26SEP17",
+  "open_time": "2026-07-28T20:15:00Z",
+  "close_time": "2026-09-17T10:54:00Z",
+  "result": "yes",
+  "yes_sub_title": "Maintain current rate"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26SEP17-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26SEP17",
+  "open_time": "2026-07-28T20:15:00Z",
+  "close_time": "2026-09-17T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26SEP17-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26SEP17",
+  "open_time": "2026-07-28T20:15:00Z",
+  "close_time": "2026-09-17T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26SEP17-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26SEP17",
+  "open_time": "2026-07-28T20:15:00Z",
+  "close_time": "2026-09-17T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26SEP17-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26SEP17",
+  "open_time": "2026-07-28T20:15:00Z",
+  "close_time": "2026-09-17T10:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26NOV05-C25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26NOV05",
+  "open_time": "2026-08-25T19:00:00Z",
+  "close_time": "2026-11-05T11:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26NOV05-H25",
+  "event_ticker": "KXCBDECISIONENGLAND-26NOV05",
+  "open_time": "2026-08-25T19:00:00Z",
+  "close_time": "2026-11-05T11:54:00Z",
+  "result": "yes",
+  "yes_sub_title": "Hike 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26NOV05-C25",
+  "event_ticker": "KXCBDECISIONENGLAND-26NOV05",
+  "open_time": "2026-08-25T19:00:00Z",
+  "close_time": "2026-11-05T11:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Cut 1-25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26NOV05-H25P",
+  "event_ticker": "KXCBDECISIONENGLAND-26NOV05",
+  "open_time": "2026-08-25T19:00:00Z",
+  "close_time": "2026-11-05T11:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Hike more than 25bps"
+ },
+ {
+  "ticker": "KXCBDECISIONENGLAND-26NOV05-HOLD",
+  "event_ticker": "KXCBDECISIONENGLAND-26NOV05",
+  "open_time": "2026-08-25T19:00:00Z",
+  "close_time": "2026-11-05T11:54:00Z",
+  "result": "no",
+  "yes_sub_title": "Maintain current rate"
+ }
+]
