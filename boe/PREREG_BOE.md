@@ -80,3 +80,6 @@ c7aca67085743d32102cfb3cb66a46e7bc3b9706e09ab1307d013e1bdaaf96e2  .github/workfl
   unchanged, same fingerprint) runs on GitHub Actions (`.github/workflows/boe-kalshi.yml`) instead of
   the Claude workspace, at Arthur's request. The free-data fetch was re-run because FRED timed out on
   the first attempt. Plumbing only; no rule, parameter or script changed.
+- 2026-12-07, before any price data: FRED timed out from GitHub twice, so EFFR comes from the NY Fed
+  API and GBP/USD from the Yahoo daily close (`boe/fetch_fx_effr.py`). These fill only the empty EFFR
+  and GBP/USD fields. Both inputs are used only for funding cost and USD conversion, not for signals.
