@@ -1,5 +1,5 @@
 """Kalshi BoE data: markets (with results), hourly candles. Prints counts only."""
-import datetime as dt, json, os, time, urllib.request
+import datetime as dt, json, os, time, urllib.error, urllib.request
 
 API = "https://api.elections.kalshi.com/trade-api/v2"
 OUT = "boe/raw"
@@ -13,6 +13,10 @@ def get(url, tries=6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
                 return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):          # bad request / not found: retrying cannot help
+                return None
+            time.sleep(4 * (i + 1))           # 429 rate limit or server error: back off and retry
         except Exception:
             time.sleep(4 * (i + 1))
     return None
@@ -29,15 +33,25 @@ def main():
         cov["markets"][ev] = len(ms)
         time.sleep(1)
     json.dump(markets, open(f"{OUT}/kalshi_markets.json", "w"), indent=1)
-    e = int(dt.datetime(2026, 11, 6, tzinfo=dt.timezone.utc).timestamp())
+    e_cap = int(dt.datetime(2026, 11, 6, tzinfo=dt.timezone.utc).timestamp())
     for m in markets:
         s = int(dt.datetime.fromisoformat(m["open_time"].replace("Z", "+00:00")).timestamp())
-        c = None
-        for base in (f"{API}/series/KXCBDECISIONENGLAND/markets", f"{API}/historical/markets"):
-            r = get(f"{base}/{m['ticker']}/candlesticks?start_ts={s}&end_ts={e}&period_interval=60")
-            if r is not None and r.get("candlesticks") is not None:
-                c = r["candlesticks"]
+        e = min(e_cap, int(dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00")).timestamp()) + 3600)
+        c, ok = [], True
+        for a in range(s, e, 4000 * 3600):          # Kalshi caps candles per request: ask in <= 4,000-hour windows
+            b = min(e, a + 4000 * 3600)
+            got = None
+            for base in (f"{API}/historical/markets", f"{API}/series/KXCBDECISIONENGLAND/markets"):
+                r = get(f"{base}/{m['ticker']}/candlesticks?start_ts={a}&end_ts={b}&period_interval=60")
+                if r is not None and r.get("candlesticks") is not None:
+                    got = r["candlesticks"]
+                    break
+            if got is None:
+                ok = False
                 break
+            c += got
+        if not ok:
+            c = None
         if c is None:
             cov["failures"].append(m["ticker"])
             c = []
