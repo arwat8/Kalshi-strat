@@ -1,0 +1,26 @@
+name: boe-kalshi
+# Runs the pre-registered Kalshi fetcher (boe/fetch_kalshi_boe.py, unchanged) on GitHub's servers
+# instead of the Claude workspace. Triggered by boe/TRIGGER_KALSHI on the boe-test branch.
+on:
+  push:
+    branches: [boe-test]
+    paths: [boe/TRIGGER_KALSHI]
+permissions:
+  contents: write
+jobs:
+  kalshi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python boe/fetch_kalshi_boe.py
+      - run: |
+          git config user.name "boe-bot"
+          git config user.email "boe-bot@users.noreply.github.com"
+          git add boe/raw
+          git commit -m "boe: Kalshi data fetched $(date -u +%FT%TZ)" || echo "nothing new"
+          git pull --rebase --autostash || true
+          git push

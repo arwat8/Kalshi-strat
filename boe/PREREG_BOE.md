@@ -76,4 +76,7 @@ c7aca67085743d32102cfb3cb66a46e7bc3b9706e09ab1307d013e1bdaaf96e2  .github/workfl
 ```
 
 ## Deviations after data arrived
-(none yet)
+- 2026-12-07, before any price data: the registered Kalshi fetcher (`boe/fetch_kalshi_boe.py`,
+  unchanged, same fingerprint) runs on GitHub Actions (`.github/workflows/boe-kalshi.yml`) instead of
+  the Claude workspace, at Arthur's request. The free-data fetch was re-run because FRED timed out on
+  the first attempt. Plumbing only; no rule, parameter or script changed.
