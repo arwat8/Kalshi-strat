@@ -83,3 +83,4 @@ c7aca67085743d32102cfb3cb66a46e7bc3b9706e09ab1307d013e1bdaaf96e2  .github/workfl
 - 2026-12-07, before any price data: FRED timed out from GitHub twice, so EFFR comes from the NY Fed
   API and GBP/USD from the Yahoo daily close (`boe/fetch_fx_effr.py`). These fill only the empty EFFR
   and GBP/USD fields. Both inputs are used only for funding cost and USD conversion, not for signals.
+- 2026-12-07, before any price data: the first Actions run of the Kalshi fetcher hit the 30-minute job limit (Kalshi rate limiting) and saved nothing. The job limit was raised to 150 minutes and the run restarted. The fetcher script is unchanged (same fingerprint). Plumbing only.
