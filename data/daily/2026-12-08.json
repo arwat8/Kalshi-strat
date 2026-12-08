@@ -1,0 +1,44 @@
+[
+ {
+  "date": "2026-12-08",
+  "meeting": "2026-12-09",
+  "zq_month": "2026-12",
+  "a": 0.2903,
+  "w": 0.7097,
+  "c": 0.0,
+  "next_meeting_only": true,
+  "eligible": false,
+  "reason": "no active threshold",
+  "event": "KXFED-26DEC",
+  "snapshot_time": "2026-12-08T15:00:00.000424-05:00",
+  "zq_source": "yahoo"
+ },
+ {
+  "date": "2026-12-08",
+  "meeting": "2027-01-27",
+  "zq_month": "2027-02",
+  "a": 0.0,
+  "w": 1.0,
+  "c": 0.0,
+  "next_meeting_only": false,
+  "eligible": false,
+  "reason": "active leg fails bid > 0, ask < 1, ask > bid",
+  "event": "KXFED-27JAN",
+  "snapshot_time": "2026-12-08T15:00:00.000424-05:00",
+  "zq_source": "yahoo"
+ },
+ {
+  "date": "2026-12-08",
+  "meeting": "2027-03-17",
+  "zq_month": "2027-04",
+  "a": 0.0,
+  "w": 0.9333,
+  "c": 0.0667,
+  "next_meeting_only": false,
+  "eligible": false,
+  "reason": "C4: ladder does not cover both tails",
+  "event": "KXFED-27MAR",
+  "snapshot_time": "2026-12-08T15:00:00.000424-05:00",
+  "zq_source": "yahoo"
+ }
+]
