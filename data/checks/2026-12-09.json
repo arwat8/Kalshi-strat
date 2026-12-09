@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-09",
+ "snapshot_time": "2026-12-09T15:00:00.000595-05:00",
+ "snapshot_skew_min": 0.06,
+ "snapshot_skew_limit_min": 10,
+ "calendar_check": {
+  "ok": true,
+  "kalshi_next": [
+   "2027-01-27",
+   "2027-03-17",
+   "2027-04-28"
+  ],
+  "official_next": [
+   "2027-01-27",
+   "2027-03-17",
+   "2027-04-28"
+  ],
+  "kalshi_not_official": [],
+  "official_missing_on_kalshi": []
+ },
+ "effr_ok": true,
+ "zq_sources": {
+  "2027-02": "yahoo",
+  "2027-04": "yahoo",
+  "2027-05": "yahoo"
+ },
+ "meetings": [
+  {
+   "event": "KXFED-27JAN",
+   "meeting": "2027-01-27",
+   "ladder_strikes": 25,
+   "eligible": false,
+   "reason": "active leg fails bid > 0, ask < 1, ask > bid",
+   "trade": null,
+   "trade_if_allowed": null,
+   "record_only": [],
+   "zq_month": "2027-02",
+   "zq_source": "yahoo"
+  },
+  {
+   "event": "KXFED-27MAR",
+   "meeting": "2027-03-17",
+   "ladder_strikes": 25,
+   "eligible": false,
+   "reason": "C4: ladder does not cover both tails",
+   "trade": null,
+   "trade_if_allowed": null,
+   "record_only": [],
+   "zq_month": "2027-04",
+   "zq_source": "yahoo"
+  },
+  {
+   "event": "KXFED-27APR",
+   "meeting": "2027-04-28",
+   "ladder_strikes": 25,
+   "eligible": false,
+   "reason": "C4: ladder does not cover both tails",
+   "trade": null,
+   "trade_if_allowed": null,
+   "record_only": [],
+   "zq_month": "2027-05",
+   "zq_source": "yahoo"
+  }
+ ],
+ "open_positions": 0
+}

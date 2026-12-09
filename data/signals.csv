@@ -20,3 +20,6 @@ date,event,meeting,zq_month,eligible,reason,next_meeting_only,direction,N,g,zq_s
 2026-12-08,KXFED-26DEC,2026-12-09,2026-12,False,no active threshold,True,,,,,,,,,,,,,,yahoo,0.11,,
 2026-12-08,KXFED-27JAN,2027-01-27,2027-02,False,"active leg fails bid > 0, ask < 1, ask > bid",False,,,,,,,,,,,,,,yahoo,0.11,,
 2026-12-08,KXFED-27MAR,2027-03-17,2027-04,False,C4: ladder does not cover both tails,False,,,,,,,,,,,,,,yahoo,0.11,,
+2026-12-09,KXFED-27JAN,2027-01-27,2027-02,False,"active leg fails bid > 0, ask < 1, ask > bid",True,,,,,,,,,,,,,,yahoo,0.06,,
+2026-12-09,KXFED-27MAR,2027-03-17,2027-04,False,C4: ladder does not cover both tails,False,,,,,,,,,,,,,,yahoo,0.06,,
+2026-12-09,KXFED-27APR,2027-04-28,2027-05,False,C4: ladder does not cover both tails,False,,,,,,,,,,,,,,yahoo,0.06,,
