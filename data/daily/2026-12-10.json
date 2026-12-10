@@ -1,0 +1,129 @@
+[
+ {
+  "date": "2026-12-10",
+  "meeting": "2027-01-27",
+  "zq_month": "2027-02",
+  "a": 0.0,
+  "w": 1.0,
+  "c": 0.0,
+  "next_meeting_only": true,
+  "eligible": true,
+  "N": 1042,
+  "g": 0.1167,
+  "U0": 4.0,
+  "zq_settle": 95.68499755859375,
+  "Fa": 95.68999755859375,
+  "Fb": 95.67999755859375,
+  "X1": 0,
+  "fixed_prices": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "legs": [
+   {
+    "ticker": "KXFED-27JAN-T4.25",
+    "strike": 4.25,
+    "bid": 0.71,
+    "ask": 0.73
+   },
+   {
+    "ticker": "KXFED-27JAN-T4.50",
+    "strike": 4.5,
+    "bid": 0.02,
+    "ask": 0.03
+   }
+  ],
+  "direction": "H",
+  "L_top": {
+   "G": -1.3331,
+   "Z": -1.8757,
+   "kalshi_fee_bp": 0.3961,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.0985,
+   "signal": -2.8957
+  },
+  "L_walk": {
+   "G": -1.5727,
+   "Z": -2.1087,
+   "kalshi_fee_bp": 0.3882,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.0998,
+   "signal": -3.1287
+  },
+  "L_full_fill": true,
+  "H_top": {
+   "G": -0.4169,
+   "Z": -1.0243,
+   "kalshi_fee_bp": 0.3947,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.1647,
+   "signal": -2.0443
+  },
+  "H_walk": {
+   "G": -0.6604,
+   "Z": -1.276,
+   "kalshi_fee_bp": 0.4016,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.1659,
+   "signal": -2.296
+  },
+  "H_full_fill": true,
+  "trade": false,
+  "record_only": [
+   "ZQ price from yahoo, not CME settlement"
+  ],
+  "trade_if_allowed": false,
+  "event": "KXFED-27JAN",
+  "snapshot_time": "2026-12-10T15:00:00.000411-05:00",
+  "zq_source": "yahoo"
+ },
+ {
+  "date": "2026-12-10",
+  "meeting": "2027-03-17",
+  "zq_month": "2027-04",
+  "a": 0.0,
+  "w": 0.9333,
+  "c": 0.0667,
+  "next_meeting_only": false,
+  "eligible": false,
+  "reason": "active leg fails bid > 0, ask < 1, ask > bid",
+  "event": "KXFED-27MAR",
+  "snapshot_time": "2026-12-10T15:00:00.000411-05:00",
+  "zq_source": "yahoo"
+ },
+ {
+  "date": "2026-12-10",
+  "meeting": "2027-04-28",
+  "zq_month": "2027-05",
+  "a": 0.0,
+  "w": 1.0,
+  "c": 0.0,
+  "next_meeting_only": false,
+  "eligible": false,
+  "reason": "C4: ladder does not cover both tails",
+  "event": "KXFED-27APR",
+  "snapshot_time": "2026-12-10T15:00:00.000411-05:00",
+  "zq_source": "yahoo"
+ }
+]
