@@ -1,0 +1,414 @@
+[
+ {
+  "date": "2026-12-15",
+  "meeting": "2027-01-27",
+  "zq_month": "2027-02",
+  "a": 0.0,
+  "w": 1.0,
+  "c": 0.0,
+  "next_meeting_only": true,
+  "eligible": true,
+  "N": 1042,
+  "g": 0.115,
+  "U0": 4.25,
+  "zq_settle": 95.65499877929688,
+  "Fa": 95.65999877929687,
+  "Fb": 95.64999877929688,
+  "X1": 0,
+  "fixed_prices": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "legs": [
+   {
+    "ticker": "KXFED-27JAN-T4.25",
+    "strike": 4.25,
+    "bid": 0.79,
+    "ask": 0.8
+   },
+   {
+    "ticker": "KXFED-27JAN-T4.50",
+    "strike": 4.5,
+    "bid": 0.02,
+    "ask": 0.03
+   }
+  ],
+  "direction": "L",
+  "L_top": {
+   "G": -0.2499,
+   "Z": -0.7318,
+   "kalshi_fee_bp": 0.3313,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.1026,
+   "signal": -1.7518
+  },
+  "L_walk": {
+   "G": -0.2499,
+   "Z": -0.7318,
+   "kalshi_fee_bp": 0.3313,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.1026,
+   "signal": -1.7518
+  },
+  "L_full_fill": true,
+  "H_top": {
+   "G": -1.2501,
+   "Z": -1.7701,
+   "kalshi_fee_bp": 0.3249,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.1471,
+   "signal": -2.7901
+  },
+  "H_walk": {
+   "G": -1.2501,
+   "Z": -1.7701,
+   "kalshi_fee_bp": 0.3249,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.1471,
+   "signal": -2.7901
+  },
+  "H_full_fill": true,
+  "trade": false,
+  "record_only": [
+   "ZQ price from yahoo, not CME settlement"
+  ],
+  "trade_if_allowed": false,
+  "event": "KXFED-27JAN",
+  "snapshot_time": "2026-12-15T15:00:00.000819-05:00",
+  "zq_source": "yahoo"
+ },
+ {
+  "date": "2026-12-15",
+  "meeting": "2027-03-17",
+  "zq_month": "2027-04",
+  "a": 0.0,
+  "w": 0.9333,
+  "c": 0.0667,
+  "next_meeting_only": false,
+  "eligible": true,
+  "N": 1042,
+  "g": 0.115,
+  "U0": 4.25,
+  "zq_settle": 95.49500274658203,
+  "Fa": 95.50000274658203,
+  "Fb": 95.49000274658204,
+  "X1": 0,
+  "fixed_prices": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "legs": [
+   {
+    "ticker": "KXFED-27MAR-T2.75",
+    "strike": 2.75,
+    "bid": 0.97,
+    "ask": 0.99
+   },
+   {
+    "ticker": "KXFED-27MAR-T3.00",
+    "strike": 3,
+    "bid": 0.97,
+    "ask": 0.99
+   },
+   {
+    "ticker": "KXFED-27MAR-T3.25",
+    "strike": 3.25,
+    "bid": 0.97,
+    "ask": 0.99
+   },
+   {
+    "ticker": "KXFED-27MAR-T3.50",
+    "strike": 3.5,
+    "bid": 0.97,
+    "ask": 0.99
+   },
+   {
+    "ticker": "KXFED-27MAR-T3.75",
+    "strike": 3.75,
+    "bid": 0.97,
+    "ask": 0.99
+   },
+   {
+    "ticker": "KXFED-27MAR-T4.00",
+    "strike": 4,
+    "bid": 0.97,
+    "ask": 0.99
+   },
+   {
+    "ticker": "KXFED-27MAR-T4.25",
+    "strike": 4.25,
+    "bid": 0.93,
+    "ask": 0.95
+   },
+   {
+    "ticker": "KXFED-27MAR-T4.50",
+    "strike": 4.5,
+    "bid": 0.53,
+    "ask": 0.55
+   },
+   {
+    "ticker": "KXFED-27MAR-T4.75",
+    "strike": 4.75,
+    "bid": 0.01,
+    "ask": 0.04
+   }
+  ],
+  "direction": "L",
+  "L_top": {
+   "G": -0.5003,
+   "Z": -3.2158,
+   "kalshi_fee_bp": 0.6891,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 1.9785,
+   "signal": -4.2358
+  },
+  "L_walk": {
+   "G": -2.1469,
+   "Z": -4.8823,
+   "kalshi_fee_bp": 0.6915,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 1.9959,
+   "signal": -5.9023
+  },
+  "L_full_fill": false,
+  "H_top": {
+   "G": -5.2497,
+   "Z": -6.6241,
+   "kalshi_fee_bp": 0.874,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.4523,
+   "signal": -7.6441
+  },
+  "H_walk": {
+   "G": -10.4702,
+   "Z": -12.1913,
+   "kalshi_fee_bp": 1.1655,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 0.5075,
+   "signal": -13.2113
+  },
+  "H_full_fill": true,
+  "trade": false,
+  "record_only": [
+   "ZQ price from yahoo, not CME settlement"
+  ],
+  "trade_if_allowed": false,
+  "event": "KXFED-27MAR",
+  "snapshot_time": "2026-12-15T15:00:00.000819-05:00",
+  "zq_source": "yahoo"
+ },
+ {
+  "date": "2026-12-15",
+  "meeting": "2027-04-28",
+  "zq_month": "2027-05",
+  "a": 0.0,
+  "w": 1.0,
+  "c": 0.0,
+  "next_meeting_only": false,
+  "eligible": true,
+  "N": 1042,
+  "g": 0.115,
+  "U0": 4.25,
+  "zq_settle": 95.43000030517578,
+  "Fa": 95.43500030517578,
+  "Fb": 95.42500030517579,
+  "X1": 0,
+  "fixed_prices": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "legs": [
+   {
+    "ticker": "KXFED-27APR-T1.00",
+    "strike": 1,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T2.00",
+    "strike": 2,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T2.25",
+    "strike": 2.25,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T2.50",
+    "strike": 2.5,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T2.75",
+    "strike": 2.75,
+    "bid": 0.96,
+    "ask": 0.97
+   },
+   {
+    "ticker": "KXFED-27APR-T3.00",
+    "strike": 3,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T3.25",
+    "strike": 3.25,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T3.50",
+    "strike": 3.5,
+    "bid": 0.97,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T3.75",
+    "strike": 3.75,
+    "bid": 0.96,
+    "ask": 0.98
+   },
+   {
+    "ticker": "KXFED-27APR-T4.00",
+    "strike": 4,
+    "bid": 0.96,
+    "ask": 0.97
+   },
+   {
+    "ticker": "KXFED-27APR-T4.25",
+    "strike": 4.25,
+    "bid": 0.89,
+    "ask": 0.9
+   },
+   {
+    "ticker": "KXFED-27APR-T4.50",
+    "strike": 4.5,
+    "bid": 0.58,
+    "ask": 0.62
+   },
+   {
+    "ticker": "KXFED-27APR-T4.75",
+    "strike": 4.75,
+    "bid": 0.11,
+    "ask": 0.17
+   },
+   {
+    "ticker": "KXFED-27APR-T5.00",
+    "strike": 5,
+    "bid": 0.02,
+    "ask": 0.05
+   },
+   {
+    "ticker": "KXFED-27APR-T5.25",
+    "strike": 5.25,
+    "bid": 0.01,
+    "ask": 0.05
+   },
+   {
+    "ticker": "KXFED-27APR-T5.50",
+    "strike": 5.5,
+    "bid": 0.01,
+    "ask": 0.03
+   },
+   {
+    "ticker": "KXFED-27APR-T5.75",
+    "strike": 5.75,
+    "bid": 0.01,
+    "ask": 0.03
+   },
+   {
+    "ticker": "KXFED-27APR-T6.00",
+    "strike": 6,
+    "bid": 0.01,
+    "ask": 0.03
+   }
+  ],
+  "direction": "L",
+  "L_top": {
+   "G": 1.5,
+   "Z": -4.5537,
+   "kalshi_fee_bp": 1.5137,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 4.492,
+   "signal": -5.5737
+  },
+  "L_walk": {
+   "G": -11.0948,
+   "Z": -17.6813,
+   "kalshi_fee_bp": 1.8524,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 4.6861,
+   "signal": -18.7013
+  },
+  "L_full_fill": false,
+  "H_top": {
+   "G": -11.25,
+   "Z": -15.3091,
+   "kalshi_fee_bp": 1.4338,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 2.5773,
+   "signal": -16.3291
+  },
+  "H_walk": {
+   "G": -21.1948,
+   "Z": -25.9631,
+   "kalshi_fee_bp": 1.9897,
+   "zq_fee_bp": 0.048,
+   "funding_bp": 2.7306,
+   "signal": -26.9831
+  },
+  "H_full_fill": false,
+  "trade": false,
+  "record_only": [
+   "ZQ price from yahoo, not CME settlement"
+  ],
+  "trade_if_allowed": false,
+  "event": "KXFED-27APR",
+  "snapshot_time": "2026-12-15T15:00:00.000819-05:00",
+  "zq_source": "yahoo"
+ }
+]
