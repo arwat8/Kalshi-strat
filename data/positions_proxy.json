@@ -51,6 +51,28 @@
   "zq_source": "yahoo",
   "book": "proxy",
   "backfilled": true,
-  "note": "Backfilled 2026-12-16 from the saved Dec 1 snapshot and evaluation; proxy book did not exist yet. Same code as the live bot."
+  "note": "Backfilled 2026-12-16 from the saved Dec 1 snapshot and evaluation; proxy book did not exist yet. Same code as the live bot.",
+  "mark": {
+   "date": "2026-12-15",
+   "zq_px": 95.9423,
+   "mids": {
+    "KXFED-26DEC-T4.25": 0.0
+   },
+   "pnl": {
+    "top": {
+     "usd": 30.69,
+     "bp": 1.038
+    },
+    "walk": {
+     "usd": 30.69,
+     "bp": 1.038
+    },
+    "rest": {
+     "usd": 29.61,
+     "bp": 1.001
+    }
+   },
+   "zq_mark_source": "estimate: Dec EFFR path (4.00% bound to Dec 9, 4.25% after, minus 0.12% spread); replaced by Yahoo price at the next end-of-day run"
+  }
  }
 ]
