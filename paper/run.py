@@ -34,6 +34,7 @@ from .tradingdays import is_trading_day
 ET = ZoneInfo("America/New_York")
 DATA = "data"
 POS = os.path.join(DATA, "positions.json")
+POS_PROXY = os.path.join(DATA, "positions_proxy.json")      # shadow book: Yahoo/manual ZQ accepted
 FORCE = os.environ.get("FORCE") == "1"
 
 
@@ -155,56 +156,8 @@ def snapshot(now):
 
 
 # --- end of day ---------------------------------------------------------------------------
-def eod(now):
-    today = now.date()
-    snap = _load(_path("snapshots", f"{today}.json"), None)
-    if snap is None:
-        return False
-    effr, ub, err = S.effr_history(90)
-    _append_csv("source_log.csv", {"time": now.isoformat(), "step": "eod", "source": "nyfed_effr",
-                                   "ok": int(effr is not None), "note": err or f"{len(effr)} days"})
-    cal = [dt.date.fromisoformat(d) for d in snap["calendar"]]
-    cal_ok = bool((snap.get("calendar_check") or {}).get("ok"))
-    skew = snap.get("skew_min")
-    positions = _load(POS, [])
-    zq_cache, evals, checks = {}, [], []
-
-    def zq(y, m):
-        if (y, m) not in zq_cache:
-            zq_cache[(y, m)] = S.zq_settlement(y, m, today)
-            px, src = zq_cache[(y, m)]
-            _append_csv("source_log.csv", {"time": now.isoformat(), "step": "eod", "source": f"zq {y}-{m:02d}",
-                                           "ok": int(px is not None), "note": src})
-        return zq_cache[(y, m)]
-
-    for e, info in snap["events"].items():
-        meeting = dt.date.fromisoformat(info["meeting"])
-        y, m = zq_month_for(meeting, cal)
-        px, src = zq(y, m)
-        ev = evaluate(today, meeting, cal, info["ladder"], px, effr or {}, ub or {})
-        apply_gate(ev, record_only_reasons(src if px is not None else None, skew, cal_ok))
-        ev["event"], ev["snapshot_time"], ev["zq_source"] = e, snap["time"], src if px is not None else None
-        evals.append(ev)
-        row = {k: ev.get(k) for k in ("date", "event", "meeting", "zq_month", "eligible", "reason",
-                                      "next_meeting_only", "direction", "N", "g", "zq_settle", "trade")}
-        for d in ("L", "H"):
-            for mode in ("top", "walk"):
-                r = ev.get(f"{d}_{mode}") or {}
-                row[f"{d}_{mode}_gap_bp"], row[f"{d}_{mode}_signal_bp"] = r.get("G"), r.get("signal")
-        row["zq_source"], row["snapshot_skew_min"] = ev["zq_source"], skew
-        row["record_only"] = " | ".join(ev.get("record_only", []))
-        row["trade_if_allowed"] = ev.get("trade_if_allowed")
-        _append_csv("signals.csv", row)
-        checks.append({"event": e, "meeting": info["meeting"], "ladder_strikes": len(info["ladder"]),
-                       "eligible": ev.get("eligible"), "reason": ev.get("reason"), "trade": ev.get("trade"),
-                       "trade_if_allowed": ev.get("trade_if_allowed"), "record_only": ev.get("record_only", []),
-                       "zq_month": ev.get("zq_month"), "zq_source": ev["zq_source"]})
-        if ev.get("trade") and not any(p["meeting"] == ev["meeting"] for p in positions):
-            books = {x["ticker"]: x["book"] for x in info["ladder"]}
-            pos = open_position(ev, books, now.isoformat())
-            pos["zq_source"] = src
-            positions.append(pos)
-
+def _maintain(positions, snap, effr, today, now, zq, equity_file):
+    """Advance resting orders, settle finished positions, mark open ones, write the equity point."""
     # advance resting orders and settle what has finished
     for p in positions:
         if p["status"] != "open":
@@ -242,13 +195,86 @@ def eod(now):
         y, m = map(int, p["zq_month"].split("-"))
         zpx = zq(y, m)[0]
         p["mark"] = {"date": today.isoformat(), "zq_px": zpx, "mids": pm, "pnl": mark_position(p, pm, zpx)}
-    eq = _load(_path("equity.json"), {"start_capital": C.START_CAPITAL, "points": []})
+    eq = _load(_path(equity_file), {"start_capital": C.START_CAPITAL, "points": []})
     eq["start_capital"], eq["updated"] = C.START_CAPITAL, now.isoformat()
     eq["points"] = upsert_point(eq["points"], equity_point(positions, today.isoformat()))
-    _save(_path("equity.json"), eq)
+    _save(_path(equity_file), eq)
 
+
+
+def eod(now):
+    today = now.date()
+    snap = _load(_path("snapshots", f"{today}.json"), None)
+    if snap is None:
+        return False
+    effr, ub, err = S.effr_history(90)
+    _append_csv("source_log.csv", {"time": now.isoformat(), "step": "eod", "source": "nyfed_effr",
+                                   "ok": int(effr is not None), "note": err or f"{len(effr)} days"})
+    cal = [dt.date.fromisoformat(d) for d in snap["calendar"]]
+    cal_ok = bool((snap.get("calendar_check") or {}).get("ok"))
+    skew = snap.get("skew_min")
+    positions = _load(POS, [])
+    zq_cache, evals, checks, proxy_candidates = {}, [], [], []
+
+    def zq(y, m):
+        if (y, m) not in zq_cache:
+            zq_cache[(y, m)] = S.zq_settlement(y, m, today)
+            px, src = zq_cache[(y, m)]
+            _append_csv("source_log.csv", {"time": now.isoformat(), "step": "eod", "source": f"zq {y}-{m:02d}",
+                                           "ok": int(px is not None), "note": src})
+        return zq_cache[(y, m)]
+
+    for e, info in snap["events"].items():
+        meeting = dt.date.fromisoformat(info["meeting"])
+        y, m = zq_month_for(meeting, cal)
+        px, src = zq(y, m)
+        ev = evaluate(today, meeting, cal, info["ladder"], px, effr or {}, ub or {})
+        apply_gate(ev, record_only_reasons(src if px is not None else None, skew, cal_ok))
+        # shadow proxy book (measurement only): same evaluation, but a non-CME ZQ source is accepted;
+        # the snapshot-timing and calendar checks still apply
+        ungated = ev.get("trade_if_allowed") if "record_only" in ev else ev.get("trade")
+        psrc = "cme" if (px is not None and src in C.PROXY_ZQ_SOURCES) else (src if px is not None else None)
+        if ungated and not record_only_reasons(psrc, skew, cal_ok):
+            proxy_candidates.append((ev, {x["ticker"]: x["book"] for x in info["ladder"]}, src))
+        ev["event"], ev["snapshot_time"], ev["zq_source"] = e, snap["time"], src if px is not None else None
+        evals.append(ev)
+        row = {k: ev.get(k) for k in ("date", "event", "meeting", "zq_month", "eligible", "reason",
+                                      "next_meeting_only", "direction", "N", "g", "zq_settle", "trade")}
+        for d in ("L", "H"):
+            for mode in ("top", "walk"):
+                r = ev.get(f"{d}_{mode}") or {}
+                row[f"{d}_{mode}_gap_bp"], row[f"{d}_{mode}_signal_bp"] = r.get("G"), r.get("signal")
+        row["zq_source"], row["snapshot_skew_min"] = ev["zq_source"], skew
+        row["record_only"] = " | ".join(ev.get("record_only", []))
+        row["trade_if_allowed"] = ev.get("trade_if_allowed")
+        _append_csv("signals.csv", row)
+        checks.append({"event": e, "meeting": info["meeting"], "ladder_strikes": len(info["ladder"]),
+                       "eligible": ev.get("eligible"), "reason": ev.get("reason"), "trade": ev.get("trade"),
+                       "trade_if_allowed": ev.get("trade_if_allowed"), "record_only": ev.get("record_only", []),
+                       "zq_month": ev.get("zq_month"), "zq_source": ev["zq_source"]})
+        if ev.get("trade") and not any(p["meeting"] == ev["meeting"] for p in positions):
+            books = {x["ticker"]: x["book"] for x in info["ladder"]}
+            pos = open_position(ev, books, now.isoformat())
+            pos["zq_source"] = src
+            positions.append(pos)
+
+    _maintain(positions, snap, effr, today, now, zq, "equity.json")
     _save(POS, positions)
     _save(_path("daily", f"{today}.json"), evals)
+
+    # shadow proxy book: isolated so a failure here can never stop the strict book above
+    try:
+        proxy = _load(POS_PROXY, [])
+        for ev, books, src in proxy_candidates:
+            if not any(p["meeting"] == ev["meeting"] for p in proxy):
+                pos = open_position(ev, books, now.isoformat())
+                pos["zq_source"], pos["book"] = src, "proxy"
+                proxy.append(pos)
+        _maintain(proxy, snap, effr, today, now, zq, "equity_proxy.json")
+        _save(POS_PROXY, proxy)
+    except Exception as exc:                          # noqa: BLE001 - log and carry on
+        _append_csv("source_log.csv", {"time": now.isoformat(), "step": "eod", "source": "proxy_book",
+                                       "ok": 0, "note": repr(exc)[:200]})
     _save(_path("checks", f"{today}.json"), {
         "date": today.isoformat(), "snapshot_time": snap["time"], "snapshot_skew_min": skew,
         "snapshot_skew_limit_min": C.MAX_SNAPSHOT_SKEW_MIN, "calendar_check": snap.get("calendar_check"),
@@ -260,8 +286,17 @@ def eod(now):
 
 # --- intraday mark ------------------------------------------------------------------------
 def mark(now):
-    """Mark open positions at live Kalshi mids (ZQ held at its last settlement)."""
-    positions = _load(POS, [])
+    """Mark open positions at live Kalshi mids (ZQ held at its last settlement), strict and proxy books."""
+    did = _mark_book(now, POS, "intraday")
+    try:
+        did = _mark_book(now, POS_PROXY, "intraday_proxy") or did
+    except Exception:                                 # noqa: BLE001 - the proxy book never blocks the strict one
+        pass
+    return did
+
+
+def _mark_book(now, pos_file, folder):
+    positions = _load(pos_file, [])
     if not any(p["status"] == "open" for p in positions):
         return False
     marked = []
@@ -276,7 +311,7 @@ def mark(now):
                 pm[lg["ticker"]] = m
         zpx = (p.get("mark") or {}).get("zq_px")
         marked.append({**p, "mark": {"pnl": mark_position(p, pm, zpx)}})
-    path = _path("intraday", f"{now.date()}.json")
+    path = _path(folder, f"{now.date()}.json")
     day = _load(path, {"date": now.date().isoformat(), "points": []})
     day["points"] = upsert_point(day["points"], equity_point(marked, now.replace(second=0, microsecond=0).isoformat()))
     _save(path, day)

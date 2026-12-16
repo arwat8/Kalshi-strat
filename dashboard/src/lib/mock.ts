@@ -257,6 +257,7 @@ export function mockDataset(): Dataset {
     intraday,
     positions,
     scan: SCAN,
+    proxy: { daily, intraday, positions: positions.map((p) => ({ ...p, book: 'proxy' as const })) },
     updated: `${TODAY}T18:00:00-05:00`,
   };
   return cached;

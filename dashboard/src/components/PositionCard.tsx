@@ -50,6 +50,9 @@ export function PositionCard({ p, method }: { p: Position; method: Method }) {
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <span className="rounded-md bg-surface px-1.5 py-0.5 text-[12px] font-semibold">{DIR_LABEL[p.direction]}</span>
             <span className="text-[12px] text-muted">Opened {fmtDate(p.opened, false)}</span>
+            {p.book === 'proxy' && p.zq_source && p.zq_source !== 'cme' && (
+              <span className="rounded-md border border-line px-1.5 py-0.5 text-[11px] text-muted">ZQ: {p.zq_source}</span>
+            )}
           </div>
         </div>
         <Badge kind={badge} />

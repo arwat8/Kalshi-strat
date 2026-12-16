@@ -1,7 +1,7 @@
 import { fmtDate } from '../lib/format';
 import type { Evaluation } from '../lib/types';
 
-export function ScanList({ scan, held }: { scan: Evaluation[]; held: Set<string> }) {
+export function ScanList({ scan, held, proxy = false }: { scan: Evaluation[]; held: Set<string>; proxy?: boolean }) {
   if (!scan.length) return null;
   return (
     <section className="pt-6">
@@ -10,10 +10,13 @@ export function ScanList({ scan, held }: { scan: Evaluation[]; held: Set<string>
       <ul className="mt-2">
         {scan.map((e) => {
           const best = e.direction ? (e.direction === 'L' ? e.L_top : e.H_top) : undefined;
-          const ro = e.record_only && e.record_only.length > 0;
+          // in the proxy book a Yahoo-only block is not a block
+          const roList = (e.record_only ?? []).filter((r) => !(proxy && /ZQ price from (yahoo|manual)/i.test(r)));
+          const ro = roList.length > 0;
+          const proxySignal = proxy && !e.trade && e.trade_if_allowed && !ro;
           const status = !e.eligible
             ? 'Blocked'
-            : e.trade
+            : e.trade || proxySignal
               ? held.has(e.meeting) ? 'Signal · held' : 'Signal'
               : ro && e.trade_if_allowed
                 ? 'Record only'
@@ -23,7 +26,7 @@ export function ScanList({ scan, held }: { scan: Evaluation[]; held: Set<string>
               <div className="min-w-0">
                 <div className="text-[15px] font-semibold">{fmtDate(e.meeting)}</div>
                 <div className="truncate text-[12px] text-muted">
-                  {ro ? `Data check: ${e.record_only![0]}` : e.eligible
+                  {ro ? `Data check: ${roList[0]}` : e.eligible
                     ? `${e.direction === 'H' ? 'Strip rich' : 'Strip cheap'} · ${e.legs?.length ?? 0} active leg${e.legs?.length === 1 ? '' : 's'} · ZQ ${e.zq_settle?.toFixed(3) ?? '—'}`
                     : e.reason}
                 </div>
