@@ -54,6 +54,8 @@ export interface Position {
   legs: Leg[];
   fills: Record<Method, Fill>;
   status: 'open' | 'settled';
+  book?: Book;
+  zq_source?: string | null;
   settled_on?: string;
   F_final?: number;
   results?: Record<string, 'yes' | 'no'>;
@@ -105,14 +107,21 @@ export interface Evaluation {
 
 export type Source = 'live' | 'mock';
 
-export interface Dataset {
-  source: Source;
-  fetchedAt: number;
-  startCapital: number;
+export type Book = 'strict' | 'proxy';
+
+/** One ledger: the strict book (CME ZQ only) or the shadow proxy book (Yahoo/manual ZQ accepted). */
+export interface BookData {
   daily: EquityPoint[];
   intraday: EquityPoint[];
   positions: Position[];
+}
+
+export interface Dataset extends BookData {
+  source: Source;
+  fetchedAt: number;
+  startCapital: number;
   scan: Evaluation[];
+  proxy?: BookData;
   updated?: string;
   error?: string;
 }

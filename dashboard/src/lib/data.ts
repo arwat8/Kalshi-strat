@@ -7,7 +7,7 @@
 import { parseCsv } from './csv';
 import { todayET } from './format';
 import { mockDataset } from './mock';
-import type { Dataset, EquityFile, EquityPoint, Evaluation, IntradayFile, Method, Position } from './types';
+import type { BookData, Dataset, EquityFile, EquityPoint, Evaluation, IntradayFile, Method, Position } from './types';
 
 const env = import.meta.env;
 const FORCE_MOCK = env.VITE_FORCE_MOCK === '1' || env.VITE_FORCE_MOCK === 'true';
@@ -101,6 +101,19 @@ async function loadFrom(get: Getter): Promise<Dataset | null> {
   if (!intraday.length && lastDaily && lastDaily !== today)
     intraday = (await getJson<IntradayFile>(get, `intraday/${lastDaily}.json`))?.points ?? [];
 
+  // shadow proxy book (Yahoo/manual ZQ accepted). Missing files = no proxy data yet, never an error.
+  let proxy: BookData = { daily: [], intraday: [], positions: [] };
+  const pPos = await getJson<Position[]>(get, 'positions_proxy.json');
+  if (Array.isArray(pPos)) {
+    const pEq = await getJson<EquityFile>(get, 'equity_proxy.json');
+    const pDaily = pEq?.points?.length ? pEq.points : equityFromPositions(pPos);
+    const pLast = pDaily.length ? pDaily[pDaily.length - 1].t.slice(0, 10) : undefined;
+    let pIntra: EquityPoint[] = (await getJson<IntradayFile>(get, `intraday_proxy/${today}.json`))?.points ?? [];
+    if (!pIntra.length && pLast && pLast !== today)
+      pIntra = (await getJson<IntradayFile>(get, `intraday_proxy/${pLast}.json`))?.points ?? [];
+    proxy = { daily: pDaily, intraday: pIntra, positions: pPos };
+  }
+
   return {
     source: 'live',
     fetchedAt: Date.now(),
@@ -109,6 +122,7 @@ async function loadFrom(get: Getter): Promise<Dataset | null> {
     intraday,
     positions,
     scan,
+    proxy,
     updated: equity?.updated,
   };
 }

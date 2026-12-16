@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { BookToggle } from './components/BookToggle';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MethodToggle } from './components/MethodToggle';
@@ -11,7 +12,7 @@ import { useDataset } from './hooks/useDataset';
 import { useTheme } from './hooks/useTheme';
 import { fmtStamp } from './lib/format';
 import { buildSeries, stats } from './lib/series';
-import type { Method, Position, Timeframe } from './lib/types';
+import type { Book, Dataset, Method, Position, Timeframe } from './lib/types';
 
 function sortFeed(ps: Position[]) {
   const open = ps.filter((p) => p.status === 'open').sort((a, b) => a.meeting.localeCompare(b.meeting));
@@ -25,10 +26,31 @@ export default function App() {
   const [tf, setTf] = useState<Timeframe>('1M');
   const [method, setMethod] = useState<Method>('top');
   const [scrub, setScrub] = useState<number | null>(null);
+  const [book, setBook] = useState<Book>(() => {
+    try {
+      return localStorage.getItem('fedstrip.book') === 'proxy' ? 'proxy' : 'strict';
+    } catch {
+      return 'strict';
+    }
+  });
+  const changeBook = (b: Book) => {
+    setScrub(null);
+    setBook(b);
+    try {
+      localStorage.setItem('fedstrip.book', b);
+    } catch {
+      /* storage unavailable: choice lasts this session */
+    }
+  };
 
-  const series = useMemo(() => (data ? buildSeries(data, method, tf) : null), [data, method, tf]);
-  const feed = useMemo(() => (data ? sortFeed(data.positions) : []), [data]);
-  const st = useMemo(() => (data ? stats(data.positions, method) : null), [data, method]);
+  // the selected book's ledger, with the shared scan and capital
+  const view = useMemo<Dataset | null>(
+    () => (data ? (book === 'proxy' ? { ...data, ...(data.proxy ?? { daily: [], intraday: [], positions: [] }) } : data) : null),
+    [data, book],
+  );
+  const series = useMemo(() => (view ? buildSeries(view, method, tf) : null), [view, method, tf]);
+  const feed = useMemo(() => (view ? sortFeed(view.positions) : []), [view]);
+  const st = useMemo(() => (view ? stats(view.positions, method) : null), [view, method]);
   const onScrub = useCallback((i: number | null) => setScrub(i), []);
   const changeTf = (t: Timeframe) => {
     setScrub(null);
@@ -47,8 +69,9 @@ export default function App() {
       ) : (
         <main className="safe-bottom">
           <Hero series={series} scrub={scrub} tf={tf} method={method} startCapital={data.startCapital} />
-          <PriceChart points={series.points} base={series.base} color={accent} scrub={scrub} onScrub={onScrub} animKey={`${tf}-${method}-${data.fetchedAt}`} />
+          <PriceChart points={series.points} base={series.base} color={accent} scrub={scrub} onScrub={onScrub} animKey={`${tf}-${method}-${book}-${data.fetchedAt}`} />
           <Pills value={tf} onChange={changeTf} />
+          <BookToggle value={book} onChange={changeBook} proxyCount={data.proxy?.positions.length ?? 0} />
           <MethodToggle value={method} onChange={setMethod} />
           <StatsRow s={st} />
 
@@ -60,7 +83,7 @@ export default function App() {
             )}
           </section>
 
-          <ScanList scan={data.scan} held={new Set(data.positions.map((p) => p.meeting))} />
+          <ScanList scan={data.scan} held={new Set((view ?? data).positions.map((p) => p.meeting))} proxy={book === 'proxy'} />
 
           <footer className="px-4 pt-8 text-[11px] leading-relaxed text-muted">
             {data.error && <div className="mb-1">{data.error}</div>}

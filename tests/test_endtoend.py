@@ -88,6 +88,7 @@ class EndToEnd(unittest.TestCase):
             clock.t = dt.datetime(2026, 11, 13, 17, 45, tzinfo=ET)
             self.assertTrue(R.eod(clock.now()))
             first = json.load(open("data/positions.json"))
+            self.proxy = json.load(open("data/positions_proxy.json")) if os.path.exists("data/positions_proxy.json") else None
             self.assertFalse(R.main("eod"))                       # duplicate trigger: nothing happens
             self.assertFalse(R.main("snapshot"))
             self.assertEqual(json.load(open("data/positions.json")), first)
@@ -108,6 +109,11 @@ class EndToEnd(unittest.TestCase):
     def test_yahoo_price_records_but_does_not_trade(self):
         _, pos, checks = self.day(zq_src="yahoo")
         self.assertEqual(pos, [])
+        # ...but the shadow proxy book takes the same trade, tagged as proxy
+        self.assertEqual(len(self.proxy), 1)
+        self.assertEqual(self.proxy[0]["book"], "proxy")
+        self.assertEqual(self.proxy[0]["zq_source"], "yahoo")
+        self.assertTrue(os.path.exists("data/equity_proxy.json"))
         dec = next(m for m in checks["meetings"] if m["meeting"] == "2026-12-09")
         self.assertTrue(dec["trade_if_allowed"])
         self.assertIn("yahoo", dec["record_only"][0])
@@ -116,12 +122,19 @@ class EndToEnd(unittest.TestCase):
         snap, pos, _ = self.day(start=(15, 25))
         self.assertGreater(snap["skew_min"], 10)
         self.assertEqual(pos, [])
+        self.assertEqual(self.proxy, [])           # timing check still applies to the proxy book
+
+    def test_clean_day_proxy_matches_strict(self):
+        _, pos, _ = self.day()
+        strip = lambda ps: [{k: v for k, v in p.items() if k != "book"} for p in ps]
+        self.assertEqual(strip(self.proxy), strip(pos))  # with CME prices the two books are identical
 
     def test_calendar_mismatch_blocks(self):
         snap, pos, _ = self.day(skip_jan=True)
         self.assertFalse(snap["calendar_check"]["ok"])
         self.assertEqual(snap["calendar_check"]["official_missing_on_kalshi"], ["2027-01-27"])
         self.assertEqual(pos, [])
+        self.assertEqual(self.proxy, [])           # calendar check still applies to the proxy book
 
 
 if __name__ == "__main__":

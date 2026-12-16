@@ -27,6 +27,7 @@ STRIKE_STEP = 0.25                  # C1: Kalshi thresholds must run in unbroken
 SNAPSHOT_TARGET = "15:00"           # ZQ settles on 14:59-15:00 ET trades; the Kalshi snapshot aims here
 MAX_SNAPSHOT_SKEW_MIN = 10          # snapshot further than this from 15:00 ET -> record only, no trade
 TRUSTED_ZQ_SOURCES = ("cme",)       # a ZQ price from any other source -> record only, no trade
+PROXY_ZQ_SOURCES = ("cme", "yahoo", "manual")   # shadow proxy book only (measurement): ZQ sources it accepts
 
 # --- Official FOMC calendar (decision days), federalreserve.gov ------------------------------
 # 2027-2028 dates are the Fed's tentative schedule; each is confirmed at the meeting before it.
