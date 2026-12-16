@@ -53,7 +53,7 @@
   "backfilled": true,
   "note": "Backfilled 2026-12-16 from the saved Dec 1 snapshot and evaluation; proxy book did not exist yet. Same code as the live bot.",
   "mark": {
-   "date": "2026-12-15",
+   "date": "2026-12-16",
    "zq_px": 95.93250274658203,
    "mids": {
     "KXFED-26DEC-T4.25": 0.0
@@ -71,11 +71,6 @@
      "usd": -11.22,
      "bp": -0.379
     }
-   },
-   "zq_mark_source": "last recorded Yahoo price for Dec ZQ (Dec 4), carried forward; refreshed at the next end-of-day run",
-   "estimate_if_effr_at_usual_spread": {
-    "F_final": 95.9423,
-    "top_usd": 30.69
    }
   }
  }
