@@ -53,23 +53,23 @@
   "backfilled": true,
   "note": "Backfilled 2026-12-16 from the saved Dec 1 snapshot and evaluation; proxy book did not exist yet. Same code as the live bot.",
   "mark": {
-   "date": "2026-12-16",
-   "zq_px": 95.93250274658203,
+   "date": "2026-12-17",
+   "zq_px": 95.93499755859375,
    "mids": {
     "KXFED-26DEC-T4.25": 0.0
    },
    "pnl": {
     "top": {
-     "usd": -10.14,
-     "bp": -0.343
+     "usd": 0.26,
+     "bp": 0.009
     },
     "walk": {
-     "usd": -10.14,
-     "bp": -0.343
+     "usd": 0.26,
+     "bp": 0.009
     },
     "rest": {
-     "usd": -11.22,
-     "bp": -0.379
+     "usd": -0.82,
+     "bp": -0.028
     }
    }
   }
