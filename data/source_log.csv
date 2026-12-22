@@ -83,3 +83,4 @@ time,step,source,ok,note
 2026-12-21T17:45:36.021021-05:00,eod,zq 2027-04,1,yahoo
 2026-12-21T17:45:36.021021-05:00,eod,zq 2027-05,1,yahoo
 2026-12-21T17:45:36.021021-05:00,eod,zq 2026-12,1,yahoo
+2026-12-22T15:00:00.000592-05:00,snapshot,kalshi,1,3 meetings; skew 0.06 min; calendar ok=True
