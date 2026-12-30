@@ -62,3 +62,6 @@ date,event,meeting,zq_month,eligible,reason,next_meeting_only,direction,N,g,zq_s
 2026-12-29,KXFED-27JAN,2027-01-27,2027-02,True,,True,H,1042,0.1103,95.6500015258789,False,-1.7168,-3.0306,-1.9363,-3.2386,0.4668,-0.7962,0.2172,-1.0596,yahoo,0.1,"ZQ price from yahoo, not CME settlement",False
 2026-12-29,KXFED-27MAR,2027-03-17,2027-04,False,"active leg fails bid > 0, ask < 1, ask > bid",False,,,,,,,,,,,,,,yahoo,0.1,,
 2026-12-29,KXFED-27APR,2027-04-28,2027-05,True,,False,L,1042,0.1103,95.37000274658203,False,0.2831,-6.1429,-7.6309,-14.0672,-11.0331,-15.7537,-18.1921,-23.423,yahoo,0.1,"ZQ price from yahoo, not CME settlement",False
+2026-12-30,KXFED-27JAN,2027-01-27,2027-02,False,missing ZQ price,True,,,,,,,,,,,,,,,0.07,,
+2026-12-30,KXFED-27MAR,2027-03-17,2027-04,False,missing ZQ price,False,,,,,,,,,,,,,,,0.07,,
+2026-12-30,KXFED-27APR,2027-04-28,2027-05,False,missing ZQ price,False,,,,,,,,,,,,,,,0.07,,

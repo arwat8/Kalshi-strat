@@ -1,0 +1,67 @@
+{
+ "date": "2026-12-30",
+ "snapshot_time": "2026-12-30T15:00:00.000339-05:00",
+ "snapshot_skew_min": 0.07,
+ "snapshot_skew_limit_min": 10,
+ "calendar_check": {
+  "ok": true,
+  "kalshi_next": [
+   "2027-01-27",
+   "2027-03-17",
+   "2027-04-28"
+  ],
+  "official_next": [
+   "2027-01-27",
+   "2027-03-17",
+   "2027-04-28"
+  ],
+  "kalshi_not_official": [],
+  "official_missing_on_kalshi": []
+ },
+ "effr_ok": true,
+ "zq_sources": {
+  "2027-02": "cme: month not found; yahoo: bad response; manual: no row",
+  "2027-04": "cme: month not found; yahoo: bad response; manual: no row",
+  "2027-05": "cme: month not found; yahoo: bad response; manual: no row",
+  "2026-12": "cme: month not found; yahoo: bad response; manual: no row"
+ },
+ "meetings": [
+  {
+   "event": "KXFED-27JAN",
+   "meeting": "2027-01-27",
+   "ladder_strikes": 25,
+   "eligible": false,
+   "reason": "missing ZQ price",
+   "trade": null,
+   "trade_if_allowed": null,
+   "record_only": [],
+   "zq_month": "2027-02",
+   "zq_source": null
+  },
+  {
+   "event": "KXFED-27MAR",
+   "meeting": "2027-03-17",
+   "ladder_strikes": 25,
+   "eligible": false,
+   "reason": "missing ZQ price",
+   "trade": null,
+   "trade_if_allowed": null,
+   "record_only": [],
+   "zq_month": "2027-04",
+   "zq_source": null
+  },
+  {
+   "event": "KXFED-27APR",
+   "meeting": "2027-04-28",
+   "ladder_strikes": 25,
+   "eligible": false,
+   "reason": "missing ZQ price",
+   "trade": null,
+   "trade_if_allowed": null,
+   "record_only": [],
+   "zq_month": "2027-05",
+   "zq_source": null
+  }
+ ],
+ "open_positions": 0
+}
