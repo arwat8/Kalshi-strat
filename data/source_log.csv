@@ -120,3 +120,8 @@ time,step,source,ok,note
 2026-12-30T17:45:21.733877-05:00,eod,zq 2027-05,0,cme: month not found; yahoo: bad response; manual: no row
 2026-12-30T17:45:21.733877-05:00,eod,zq 2026-12,0,cme: month not found; yahoo: bad response; manual: no row
 2026-12-31T15:00:00.000459-05:00,snapshot,kalshi,1,3 meetings; skew 0.06 min; calendar ok=True
+2026-12-31T17:45:18.482089-05:00,eod,nyfed_effr,1,90 days
+2026-12-31T17:45:18.482089-05:00,eod,zq 2027-02,0,cme: month not found; yahoo: bad response; manual: no row
+2026-12-31T17:45:18.482089-05:00,eod,zq 2027-04,0,cme: month not found; yahoo: bad response; manual: no row
+2026-12-31T17:45:18.482089-05:00,eod,zq 2027-05,0,cme: month not found; yahoo: bad response; manual: no row
+2026-12-31T17:45:18.482089-05:00,eod,zq 2026-12,0,cme: month not found; yahoo: bad response; manual: no row

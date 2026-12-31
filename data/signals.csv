@@ -65,3 +65,6 @@ date,event,meeting,zq_month,eligible,reason,next_meeting_only,direction,N,g,zq_s
 2026-12-30,KXFED-27JAN,2027-01-27,2027-02,False,missing ZQ price,True,,,,,,,,,,,,,,,0.07,,
 2026-12-30,KXFED-27MAR,2027-03-17,2027-04,False,missing ZQ price,False,,,,,,,,,,,,,,,0.07,,
 2026-12-30,KXFED-27APR,2027-04-28,2027-05,False,missing ZQ price,False,,,,,,,,,,,,,,,0.07,,
+2026-12-31,KXFED-27JAN,2027-01-27,2027-02,False,missing ZQ price,True,,,,,,,,,,,,,,,0.06,,
+2026-12-31,KXFED-27MAR,2027-03-17,2027-04,False,missing ZQ price,False,,,,,,,,,,,,,,,0.06,,
+2026-12-31,KXFED-27APR,2027-04-28,2027-05,False,missing ZQ price,False,,,,,,,,,,,,,,,0.06,,
